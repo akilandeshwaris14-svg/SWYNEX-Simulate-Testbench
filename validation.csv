@@ -1,5 +1,5 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input (T08 reset=0 en=1 a=1 b=1),out=1,,,
-T02,Missing or empty input (input_b unknown x),out=x (not silently 0 or 1),,,
-T03,Constraint violation (reset asserted while all inputs=1),out=0 (reset has priority),,,
-T04,Negative control (buggy design ignores reset),testbench reports FAIL on T16 and X03_RESET,,,
+T01,Normal input (T08 reset=0 en=1 a=1 b=1),out=1,out=1,PASS,Simulation_log.txt line: PASS T08 reset=0 en=1 a=1 b=1 expected=1 observed=1
+T02,Missing or empty input (input_b unknown x),out=x (not silently 0 or 1),out=x,PASS,Simulation_log.txt line: PASS X01_MISSING reset=0 en=1 a=1 b=x expected=x observed=x
+T03,Constraint violation (reset asserted while all inputs=1),out=0 (reset has priority),out=0,PASS,Simulation_log.txt line: PASS X03_RESET reset=1 en=1 a=1 b=1 expected=0 observed=0
+T04,Negative control (buggy design ignores reset),testbench reports FAIL on T16 and X03_RESET,FAIL reported on T16 (observed=1) and X03_RESET (observed=1),PASS,Simulation_log_buggy.txt lines: FAIL T16 and FAIL X03_RESET then SUMMARY total=21 passed=19 failed=2
