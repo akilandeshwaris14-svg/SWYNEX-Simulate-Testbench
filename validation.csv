@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (T08 reset=0 en=1 a=1 b=1),out=1,,,
+T02,Missing or empty input (input_b unknown x),out=x (not silently 0 or 1),,,
+T03,Constraint violation (reset asserted while all inputs=1),out=0 (reset has priority),,,
+T04,Negative control (buggy design ignores reset),testbench reports FAIL on T16 and X03_RESET,,,
